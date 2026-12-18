@@ -1,0 +1,14 @@
+{
+  "name": "bratasena-bs",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "dependencies": {
+    "concurrently": "^9.2.0"
+  },
+  "scripts": {
+    "all": "concurrently \"npm run dev -w server\" \"npm run dev -w client\""
+  }
+}

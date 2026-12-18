@@ -1,0 +1,4 @@
+{
+  "commands": { "move": "right" },
+  "data": { "xRobot": 0, "yRobot": 0, "zRobot": 0, "dBall": 0, "zBall": 0 }
+}

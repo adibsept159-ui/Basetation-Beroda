@@ -1,0 +1,32 @@
+const dgram = require("dgram");
+const server = dgram.createSocket("udp4");
+
+// Alamat multicast dan port multicast
+const multicastAddress = "239.255.255.250";
+const multicastPort = 6666; // Port multicast diubah ke 7070
+
+server.on("listening", () => {
+  const address = server.address();
+  console.log(`Server listening on ${address.address}:${address.port}`);
+
+  // Bergabung dengan grup multicast
+  server.setBroadcast(true);
+  server.setMulticastTTL(128);
+  server.addMembership(multicastAddress);
+  // // Kirim pesan ke client setiap 3 detik
+  // setInterval(() => {
+
+  // }, 3000);
+
+  const message = Buffer.from("Hello, multicast clients!");
+  server.send(message, multicastPort, multicastAddress, (err) => {
+    if (err) console.error(err);
+    else console.log("Message sent to multicast group");
+  });
+});
+
+udpServer.on("message", (msg, rinfo) => {
+  console.log(msg);
+});
+
+server.bind(multicastPort); // Server bind ke port 7070 untuk multicast

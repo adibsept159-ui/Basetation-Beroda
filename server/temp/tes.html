@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Video Streaming</title>
+    <style>
+      #videoStream {
+        width: 640px;
+        height: 480px;
+        border: 2px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Real-Time Video Streaming from Python</h1>
+    <img id="videoStream" src="" alt="Video Stream" />
+
+    <script>
+      const videoElement = document.getElementById("videoStream");
+
+      // Gantilah 'localhost' dengan IP komputer server Python
+      const ws = new WebSocket("ws://192.168.0.165:8000");
+
+      ws.onmessage = (event) => {
+        const frameBase64 = event.data;
+        videoElement.src = `data:image/jpeg;base64,${frameBase64}`;
+      };
+    </script>
+  </body>
+</html>
